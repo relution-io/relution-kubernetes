@@ -16,7 +16,7 @@ type: application
 version: 3.8.0
 
 # renovate: image=relution/relution
-appVersion: "27.0.5"
+appVersion: "27.1.0"
 
 dependencies:
   - name: mariadb
