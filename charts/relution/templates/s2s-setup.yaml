@@ -13,6 +13,9 @@ data:
     iptables -A POSTROUTING -t nat -d {{ . }} -j SNAT --to-source {{ required "s2s.local.nat is required."  $.Values.s2s.local.nat }};
     {{- end }}
 
+    iptables -t mangle -A OUTPUT -m policy --pol ipsec --dir out -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss {{ .Values.s2s.mss }};
+    iptables -t mangle -A INPUT -m policy --pol ipsec --dir in -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss {{ .Values.s2s.mss }};
+
     /usr/lib/ipsec/charon;
   charon-custom.conf: |
     charon {
@@ -24,6 +27,13 @@ data:
         stdout {
           default = {{ .Values.s2s.logLevel | default 1 }}
           enc = {{ .Values.s2s.logLevel | default 1 }}
+        }
+      }
+
+      plugins {
+        kernel-netlink {
+          mtu = {{ add .Values.s2s.mss 40 }}
+          mss = {{ .Values.s2s.mss }}
         }
       }
     }
