@@ -135,6 +135,8 @@ mariadb:
     username: relution
     password: relution
     database: relution
+  primary:
+    extraFlags: "--max-allowed-packet=256M"
 
 networkPolicy:
   enabled: true
