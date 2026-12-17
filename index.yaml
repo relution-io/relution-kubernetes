@@ -3,6 +3,30 @@ entries:
   relution:
   - apiVersion: v2
     appVersion: 27.0.5
+    created: "2026-12-17T13:10:42.106099283Z"
+    dependencies:
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: https://charts.bitnami.com/bitnami
+      version: 12.2.9
+    description: Install Relution in your Kubernetes cluster using Helm.
+    digest: 961937ce9a182b8566ba7028045c3641ba19ea335109ee5ce2936548a4a4d692
+    icon: https://relution.io/icons/icon-512x512.png
+    maintainers:
+    - email: niels.heidbrink@mway.io
+      name: niels-hb
+    - email: 29057942+taschenuhr@users.noreply.github.com
+      name: taschenuhr
+    name: relution
+    sources:
+    - https://relution.io
+    - https://github.com/relution-io/relution-kubernetes
+    type: application
+    urls:
+    - https://github.com/relution-io/relution-kubernetes/releases/download/relution-3.8.1/relution-3.8.1.tgz
+    version: 3.8.1
+  - apiVersion: v2
+    appVersion: 27.0.5
     created: "2026-11-25T18:56:24.497877334Z"
     dependencies:
     - condition: mariadb.enabled
@@ -1532,4 +1556,4 @@ entries:
     urls:
     - https://github.com/relution-io/relution-kubernetes/releases/download/relution-0.0.1/relution-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-25T18:56:24.498266239Z"
+generated: "2026-12-17T13:10:42.106271933Z"
