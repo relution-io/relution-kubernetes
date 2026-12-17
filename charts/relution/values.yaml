@@ -285,6 +285,7 @@ s2s:
     id: relution
     nat: ""
     transferSubnet: ""
+  mss: 1380
 
 smg:
   replicaCount: 1
